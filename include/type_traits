@@ -25,8 +25,14 @@
 namespace OZLIB_NAMESPACE {
 // NOLINTBEGIN(misc-unused-using-decls)
 using impl::bool_constant;
+using impl::conditional;
+using impl::conditional_t;
+using impl::conjunction;
+using impl::conjunction_v;
 using impl::decay;
 using impl::decay_t;
+using impl::disjunction;
+using impl::disjunction_v;
 using impl::enable_if;
 using impl::enable_if_t;
 using impl::false_type;
@@ -67,6 +73,10 @@ using impl::is_unsigned;
 using impl::is_unsigned_v;
 using impl::is_void;
 using impl::is_void_v;
+using impl::negation;
+using impl::negation_v;
+using impl::remove_const;
+using impl::remove_const_t;
 using impl::remove_cv;
 using impl::remove_cv_t;
 using impl::remove_cvref;
