@@ -18,6 +18,8 @@ template <typename T>
 constexpr void destroy_at(T* location) {
     if constexpr (is_array_v<T>) {
         destroy(begin(*location), end(*location));
+    } else {
+        location->~T();
     }
 }
 }
