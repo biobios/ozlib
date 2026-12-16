@@ -12,8 +12,8 @@ template <typename T>
     requires(is_integral_v<T> && is_unsigned_v<T>)
 constexpr int countl_zero(T x) noexcept {
     constexpr int digits = numeric_limits<T>::digits;
-    if constexpr (x == 0) {
-        return 0;
+    if (x == 0) {
+        return digits;
     }
 #if defined(__GNUC__) || defined(__clang__)
     if constexpr (digits <= numeric_limits<unsigned int>::digits) {
@@ -42,8 +42,8 @@ template <typename T>
     requires(is_integral_v<T> && is_unsigned_v<T>)
 constexpr int countr_zero(T x) noexcept {
     constexpr int digits = numeric_limits<T>::digits;
-    if constexpr (x == 0) {
-        return 0;
+    if (x == 0) {
+        return digits;
     }
 #if defined(__GNUC__) || defined(__clang__)
     if constexpr (digits <= numeric_limits<unsigned int>::digits) {
