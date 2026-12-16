@@ -2,9 +2,12 @@
 
 #include <bits/namespace.hpp>
 
+#include <new>
+
 #include <bits/compound_traits.hpp>
 #include <bits/forward.hpp>
 #include <bits/launder.hpp>
+#include <bits/pointer_utils.hpp>
 
 namespace OZLIB_NAMESPACE {
 namespace impl {
