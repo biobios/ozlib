@@ -1,0 +1,19 @@
+#pragma once
+
+#include <bits/namespace.hpp>
+
+#include <bits/numeric_limits.hpp>
+
+namespace OZLIB_NAMESPACE {
+using impl::denorm_absent;
+using impl::denorm_indeterminate;
+using impl::denorm_present;
+using impl::float_denorm_style;
+using impl::float_round_style;
+using impl::numeric_limits;
+using impl::round_indeterminate;
+using impl::round_to_nearest;
+using impl::round_toward_infinity;
+using impl::round_toward_neg_infinity;
+using impl::round_toward_zero;
+}  // namespace OZLIB_NAMESPACE
