@@ -1,0 +1,13 @@
+#pragma once
+
+#include <bits/namespace.hpp>
+
+#include <bits/bit_count.hpp>
+#include <bits/bit_pow2.hpp>
+
+namespace OZLIB_NAMESPACE {
+using impl::bit_width;
+using impl::countl_zero;
+using impl::countr_zero;
+using impl::has_single_bit;
+}
