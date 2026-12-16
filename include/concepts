@@ -12,6 +12,7 @@ namespace OZLIB_NAMESPACE {
 using impl::constructible_from;
 using impl::convertible_to;
 using impl::derived_from;
+using impl::default_initializable;
 using impl::same_as;
 
 }  // namespace OZLIB_NAMESPACE
