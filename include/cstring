@@ -1,0 +1,12 @@
+#pragma once
+
+#include <bits/namespace.hpp>
+
+#include <bits/mem.hpp>
+
+namespace OZLIB_NAMESPACE {
+using impl::memcmp;
+using impl::memcpy;
+using impl::memset;
+using impl::memset_explicit;
+}
