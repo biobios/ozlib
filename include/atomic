@@ -15,6 +15,7 @@ using impl::atomic;
 using impl::atomic_flag;
 using impl::atomic_thread_fence;
 using impl::atomic_signal_fence;
+using impl::memory_order;
 
 using atomic_bool = atomic<bool>;
 using atomic_char = atomic<char>;
