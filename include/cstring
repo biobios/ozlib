@@ -3,10 +3,16 @@
 #include <bits/namespace.hpp>
 
 #include <bits/mem.hpp>
+#include <bits/str.hpp>
 
 namespace OZLIB_NAMESPACE {
 using impl::memcmp;
 using impl::memcpy;
 using impl::memset;
 using impl::memset_explicit;
+using impl::strcmp;
+using impl::strcpy;
+using impl::strlen;
+using impl::strncmp;
+using impl::strncpy;
 }
