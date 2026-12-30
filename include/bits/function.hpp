@@ -147,7 +147,7 @@ class function<R(ArgTypes...)> {
         }
         void* target() override { return _target; }
         void clone_callable(func_or_val_ptr_wrapper* ptr) override {
-            ptr->set(_target);
+            ptr->set(*_target);
         }
         void destroy_callable() override {}
     };
@@ -171,12 +171,13 @@ class function<R(ArgTypes...)> {
         public:
         T* target;
         void visit(management_operand_base* operand) override {
-            if (*operand->type() != *OZLIB_NAMESPACE::helper_typeid::typeid_ptr<T>()) {
+            const auto* type = operand->type();
+            if (!type || *type != *OZLIB_NAMESPACE::helper_typeid::typeid_ptr<T>()) {
                 target = nullptr;
                 return;
             }
 
-            target = operand->target();
+            target = static_cast<T*>(operand->target());
         }
     };
 
@@ -411,14 +412,20 @@ class function<R(ArgTypes...)> {
                 } -> helper_function::convertible_to_return_type_implicitly<R>;
             })
     function(F&& f) : _manager{forward<F>(f)} {}
-    function& operator=(const function& f) { function(f).swap(*this); }
+    function& operator=(const function& f) {
+        function(f).swap(*this);
+        return *this;
+    }
     function& operator=(function&& f) {
         if (this == &f) return *this;
 
         this->_manager = OZLIB_NAMESPACE::impl::move(f._manager);
         return *this;
     }
-    function& operator=(nullptr_t) noexcept { this->_manager.reset(); }
+    function& operator=(nullptr_t) noexcept {
+        this->_manager.reset();
+        return *this;
+    }
     template <typename F>
         requires(requires(decay_t<F> f, ArgTypes... args) {
             {
