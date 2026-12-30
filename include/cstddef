@@ -29,5 +29,4 @@ using impl::size_t;
 }  // namespace OZLIB_NAMESPACE
 
 // NOLINTNEXTLINE(readability-identifier-naming)
-#define offsetof(s, m) \
-    ((OZLIB_NAMESPACE::size_t) & reinterpret_cast<const volatile char&>((((s*)0)->m)))
+#define offsetof(s, m) __builtin_offsetof(s, m)
